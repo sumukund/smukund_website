@@ -3,101 +3,116 @@
   import { reveal } from '$lib/actions/reveal';
   import { onMount } from 'svelte';
 
+  // Add files to src/lib/assets/engineering and update these paths as work is ready to show.
+  const projects = [
+    {
+      number: '01',
+      title: 'Movement, made visible',
+      category: 'Computer vision · 3D reconstruction',
+      description: 'Tools for capturing, reconstructing, and understanding human movement across space.',
+      media: 'movement-demo.mp4',
+      type: 'video'
+    },
+    {
+      number: '02',
+      title: 'Bodies of data',
+      category: 'Interactive systems · Visualization',
+      description: 'Experiments that turn data into something embodied, spatial, and felt.',
+      media: 'data-physicalization.jpg',
+      type: 'image'
+    },
+    {
+      number: '03',
+      title: 'Seeing systems differently',
+      category: 'Machine learning · Creative tools',
+      description: 'A collection of prototypes exploring how intelligent systems can support creative practice.',
+      media: 'creative-tools.mp4',
+      type: 'video'
+    }
+  ];
+
   let activeSection = $state('');
 
   onMount(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            activeSection = entry.target.id;
-          }
-        }
+        for (const entry of entries) if (entry.isIntersecting) activeSection = entry.target.id;
       },
       { threshold: 0.2, rootMargin: '-10% 0px -70% 0px' }
     );
-
-    document.querySelectorAll('.cv-section').forEach((section) => {
-      observer.observe(section);
-    });
-
+    document.querySelectorAll('.cv-section').forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   });
 </script>
 
-<section class="cv">
+<svelte:head>
+  <title>Engineering | Sudarsna Mukund</title>
+  <meta name="description" content="Creative technology, computer vision, and interactive systems by Sudarsna Mukund." />
+</svelte:head>
+
+<section class="portfolio">
+  <div class="eyebrow reveal" use:reveal><span class="status-dot"></span> Creative technology / 2026</div>
+  <div class="intro reveal" use:reveal>
+    <h1>Making technology<br />feel <em>human.</em></h1>
+    <p>I’m Sudarsna — a creative technologist working across computer vision, machine learning, and interactive experiences. I build tools that help us see, move through, and make meaning from the world around us.</p>
+  </div>
+
+  <div class="work-heading reveal" use:reveal>
+    <span>Selected experiments &amp; work</span>
+    <span>Scroll to explore ↓</span>
+  </div>
+
+  <div class="project-grid">
+    {#each projects as project, i}
+      <article class:wide={i === 0} class="project reveal" use:reveal>
+        <div class="media-frame" class:video-frame={project.type === 'video'}>
+          {#if project.type === 'video'}
+            <video src={`/src/lib/assets/engineering/${project.media}`} muted loop autoplay playsinline aria-label={project.title}></video>
+          {:else}
+            <img src={`/src/lib/assets/engineering/${project.media}`} alt={project.title} />
+          {/if}
+          <div class="media-placeholder">
+            <span class="placeholder-icon">{project.type === 'video' ? '▶' : '＋'}</span>
+            <span>{project.type === 'video' ? 'VIDEO STUDY' : 'IMAGE / PROCESS'}</span>
+            <small>Drop <code>{project.media}</code> into <code>src/lib/assets/engineering/</code></small>
+          </div>
+          <span class="media-index">{project.number} / 03</span>
+        </div>
+        <div class="project-info">
+          <div><p class="category">{project.category}</p><h2>{project.title}</h2><p class="description">{project.description}</p></div>
+          <span class="project-arrow">↗</span>
+        </div>
+      </article>
+    {/each}
+  </div>
+
+  <div class="note reveal" use:reveal>
+    <span class="note-mark">✳</span>
+    <p>Part engineer, part artist. I’m interested in the space where rigorous systems meet intuition, movement, and play.</p>
+    <a href="mailto:mukun017@gmail.com">Have a project in mind? <span>Let’s talk ↗</span></a>
+  </div>
+
   <header class="nav-header">
+    <div class="section-label">Background</div>
     <nav class="section-nav">
       <a href="#education" class:active={activeSection === 'education'}>Education</a>
       <a href="#research" class:active={activeSection === 'research'}>Lab</a>
-      <a href="#industry" class:active={activeSection === 'industry'}>Industry Experience</a>
+      <a href="#industry" class:active={activeSection === 'industry'}>Industry</a>
     </nav>
   </header>
 
-  <div class="quote reveal" use:reveal>
-    <p>
-      “A rising star who has spent the last several years
-      building advanced ML, computer vision, and 3D capabilities.
-      Sudarsna also brings strong front-end experience and a
-      track record of diving deep into complex technical challenges.”
-    </p>
-    <span>— Todd Hagen, Principal Engineer</span>
-  </div>
-
   {#each engineeringExperience as section}
     <section class="cv-section" id={section.id}>
-      <h2 class="reveal" use:reveal>{section.section}</h2>
-
+      <h2 class="section-title reveal" use:reveal>{section.section}</h2>
       {#each section.entries as entry}
         <div class="entry reveal" use:reveal>
-          <div class="meta">
-            <span class="year-badge">{entry.years}</span>
-          </div>
-
-          <div class="content" use:reveal>
-            <h3>{entry.title}</h3>
-            <p class="organization">{entry.organization}</p>
-
-            {#if entry.link}
-              <a href={entry.link} target="_blank" class="research-link" use:reveal>
-                Explore Lab Work <span class="arrow">→</span>
-              </a>
-            {/if}
-
-            {#if entry.description}
-              <ul class="styled-list" use:reveal>
-                {#each entry.description as item}
-                  <li>{item}</li>
-                {/each}
-              </ul>
-            {/if}
-
-            {#if entry.relevant_coursework}
-              <div class="coursework-section" use:reveal>
-                <h4>Relevant Coursework</h4>
-                <div class="tag-container">
-                  {#each entry.relevant_coursework as item}
-                    <span class="course-tag">{item}</span>
-                  {/each}
-                </div>
-              </div>
-            {/if}
-
-            {#if entry.projects}
-              <div class="projects" use:reveal>
-                <h4>Selected Projects</h4>
-                <div class="project-grid">
-                  {#each entry.projects as project}
-                    <div class="project-card">
-                      <a href={project.link} target="_blank" class="project-title-link">
-                        {project.name} <span class="arrow">↗</span>
-                      </a>
-                      <p>{project.description}</p>
-                    </div>
-                  {/each}
-                </div>
-              </div>
-            {/if}
+          <div class="meta"><span class="year-badge">{entry.years}</span></div>
+          <div class="content">
+            <h3>{entry.title}</h3><p class="organization">{entry.organization}</p>
+            {#if entry.link}<a href={entry.link} target="_blank" rel="noopener noreferrer" class="research-link">Explore Lab Work <span>→</span></a>{/if}
+            {#if entry.description}<ul class="styled-list">{#each entry.description as item}<li>{item}</li>{/each}</ul>{/if}
+            {#if entry.relevant_coursework}<div class="coursework-section"><h4>Relevant Coursework</h4><div class="tag-container">{#each entry.relevant_coursework as item}<span class="course-tag">{item}</span>{/each}</div></div>{/if}
+            {#if entry.projects}<div class="projects"><h4>Selected Projects</h4><div class="project-links">{#each entry.projects as project}<a href={project.link} target="_blank" rel="noopener noreferrer" class="project-card"><span class="project-title-link">{project.name} ↗</span><p>{project.description}</p></a>{/each}</div></div>{/if}
           </div>
         </div>
       {/each}
@@ -106,279 +121,70 @@
 </section>
 
 <style>
-  /* Base setup with smooth scrolling enabled */
-  :global(html) {
-    scroll-behavior: smooth;
+  :global(html) { scroll-behavior: smooth; }
+  .portfolio { max-width: 1440px; margin: 0 auto; }
+  .eyebrow, .category, .work-heading, .section-label, .section-title, .media-index { font-size: .68rem; text-transform: uppercase; letter-spacing: .13em; }
+  .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 2rem 0 2.5rem; color: #63665b; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #b6c34b; box-shadow: 0 0 0 4px #b6c34b25; }
+  .intro { display: grid; grid-template-columns: 1.35fr .65fr; gap: 8%; align-items: end; padding: 0 0 5rem; }
+  h1 { font-family: 'Texturina', serif; font-size: clamp(3.8rem, 9vw, 8.5rem); font-weight: 300; letter-spacing: -.065em; line-height: .91; margin: 0; }
+  h1 em { color: #888f51; font-weight: 300; }
+  .intro > p { max-width: 390px; font-size: .94rem; line-height: 1.9; color: #4d4b45; margin: 0 0 .5rem; }
+  .work-heading { display: flex; justify-content: space-between; border-top: 1px solid #17171430; padding: 1rem 0 1.5rem; color: #69675f; }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 1.5rem; }
+  .project.wide { grid-column: 1 / -1; }
+  .media-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #dfded5; }
+  .wide .media-frame { aspect-ratio: 2.05 / 1; background: #d5d9c7; }
+  .media-frame img, .media-frame video { display: block; width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .media-frame:hover img, .media-frame:hover video { transform: scale(1.025); }
+  .media-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .65rem; color: #62634f; font-size: .64rem; letter-spacing: .12em; }
+  .placeholder-icon { width: 42px; height: 42px; border: 1px solid #777b5d80; display: grid; place-items: center; border-radius: 50%; font-size: .85rem; }
+  .media-placeholder small { margin-top: .4rem; text-transform: none; letter-spacing: 0; font-size: .7rem; opacity: .75; }
+  .media-placeholder code { font: inherit; }
+  .media-frame:has(img[src]), .media-frame:has(video[src]) { background: #dfded5; }
+  .media-frame:has(img:not([src])), .media-frame:has(video:not([src])) { background: #dfded5; }
+  .media-index { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; color: #fff; text-shadow: 0 1px 6px #0008; font-size: .6rem; }
+  .project-info { padding: 1.15rem 0 0; display: flex; justify-content: space-between; gap: 1rem; }
+  .category { color: #77786b; margin: 0 0 .5rem; font-size: .59rem; }
+  .project-info h2 { font-family: 'Texturina', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 400; margin: 0; letter-spacing: -.03em; }
+  .description { max-width: 600px; color: #65635d; line-height: 1.7; font-size: .82rem; margin: .5rem 0 0; }
+  .project-arrow { font-size: 1.3rem; padding-top: .3rem; }
+  .note { margin: 7rem 0; padding: 2.5rem 0; border-top: 1px solid #17171430; border-bottom: 1px solid #17171430; display: grid; grid-template-columns: 48px 1fr auto; gap: 1.3rem; align-items: center; }
+  .note-mark { font-size: 1.6rem; color: #888f51; }
+  .note p { font-family: 'Texturina', serif; font-size: clamp(1.2rem, 2.1vw, 1.9rem); max-width: 700px; line-height: 1.35; margin: 0; }
+  .note a { color: #66645c; font-size: .7rem; line-height: 1.8; text-decoration: none; white-space: nowrap; }
+  .note a span { display: block; color: #111; }
+  .nav-header { display: flex; align-items: end; justify-content: space-between; border-bottom: 1px solid #17171430; padding-bottom: .8rem; margin-bottom: 2rem; }
+  .section-label { color: #77766e; }
+  .section-nav { display: flex; gap: 1.8rem; }
+  .section-nav a { color: #68665e; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; text-decoration: none; }
+  .section-nav a.active, .section-nav a:hover { color: #111; }
+  .section-title { font-weight: 500; color: #74736b; margin: 3rem 0 0; }
+  .entry { display: grid; grid-template-columns: 180px 1fr; gap: 3.5rem; padding: 2.5rem 0; border-top: 1px solid #17171418; }
+  .year-badge { font-size: .72rem; color: #67655e; }
+  .content h3 { font-family: 'Texturina', serif; font-size: 1.8rem; font-weight: 400; margin: 0; }
+  .organization { margin: .45rem 0 1.3rem; font-size: .85rem; color: #77756e; }
+  .research-link, .project-title-link { color: #111; text-decoration: none; font-size: .8rem; }
+  .styled-list { padding-left: 1.1rem; max-width: 850px; margin: 0 0 1.5rem; }
+  .styled-list li { margin: 0 0 .65rem; line-height: 1.7; font-size: .84rem; color: #4d4b45; }
+  .coursework-section, .projects { margin-top: 1.8rem; }
+  .coursework-section h4, .projects h4 { font-size: .64rem; text-transform: uppercase; letter-spacing: .12em; color: #77756e; font-weight: 400; }
+  .tag-container { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .course-tag { border: 1px solid #17171420; padding: .4rem .65rem; font-size: .68rem; color: #55534d; }
+  .project-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .project-card { color: inherit; text-decoration: none; border-top: 1px solid #17171420; padding: 1rem 0; }
+  .project-card p { color: #66645e; font-size: .78rem; line-height: 1.6; }
+  @media (max-width: 760px) {
+    .intro { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 3.5rem; }
+    .intro > p { max-width: 520px; }
+    .project-grid { grid-template-columns: 1fr; gap: 2.8rem; }
+    .project.wide { grid-column: auto; }
+    .wide .media-frame, .media-frame { aspect-ratio: 4 / 3; }
+    .note { grid-template-columns: 30px 1fr; margin: 4rem 0; }
+    .note a { grid-column: 2; }
+    .entry { grid-template-columns: 1fr; gap: .8rem; padding: 1.7rem 0; }
+    .nav-header { align-items: flex-start; flex-direction: column; gap: 1rem; }
+    .section-nav { gap: 1.1rem; }
   }
-
-  .cv {
-    margin: 0 auto;
-  }
-
-  /* --- STICKY NAVIGATION UPGRADES --- */
-  .nav-header {
-    position: sticky;
-    top: 0;
-    background: rgba(246, 243, 238, 0.9); /* Matches your project body background */
-    backdrop-filter: blur(12px);
-    z-index: 100;
-    margin-bottom: 6rem;
-  }
-
-  .section-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 2.5rem;
-    padding: 2rem 0 1.5rem 0;
-    border-bottom: 1px solid rgba(0,0,0,0.06);
-  }
-
-  .section-nav a {
-    text-decoration: none;
-    color: inherit;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15rem;
-    opacity: 0.4;
-    font-weight: 500;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    padding-bottom: 0.5rem;
-  }
-
-  /* Animated underline indicator for active item */
-  .section-nav a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #111;
-    transition: width 0.3s ease;
-  }
-
-  .section-nav a:hover, .section-nav a.active {
-    opacity: 1;
-    color: #000;
-  }
-
-  .section-nav a.active::after {
-    width: 100%;
-  }
-
-  /* --- SCROLL REVEAL ANIMATIONS --- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), 
-                transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-
-  :global(.reveal.revealed) {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .quote {
-    margin-bottom: 5rem;
-    padding-bottom: 2rem;
-  }
-
-  .quote p {
-    font-family: 'Texturina', serif;
-    font-size: clamp(1.3rem, 2.5vw, 2.2rem);
-    line-height: 1.5;
-    font-weight: 300;
-    max-width: 900px;
-    margin: 0 0 2rem;
-    color: #222;
-  }
-
-  .quote span {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12rem;
-    opacity: 0.6;
-  }
-
-  .cv-section {
-    margin-bottom: 5rem;
-  }
-
-  .cv-section h2 {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.16rem;
-    font-weight: 600;
-    opacity: 0.4;
-    margin-bottom: 1rem;
-  }
-
-  .entry {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 3.5rem;
-    padding: 3.5rem 0;
-    border-top: 1px solid rgba(0,0,0,0.06);
-  }
-
-  .year-badge {
-    font-size: 0.85rem;
-    font-weight: 600;
-    opacity: 0.5;
-    background: rgba(0,0,0,0.03);
-    padding: 0.4rem 0.8rem;
-    border-radius: 20px;
-    display: inline-block;
-  }
-
-  .content h3 {
-    font-family: 'Texturina', serif;
-    font-size: 1.85rem;
-    font-weight: 400;
-    margin: 0;
-    color: #111;
-  }
-
-  .organization {
-    margin: 0.5rem 0 1.5rem;
-    font-size: 1rem;
-    opacity: 0.6;
-    font-weight: 500;
-  }
-
-  /* Micro-interactions on links */
-  .research-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: #111;
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-decoration: none;
-    margin-bottom: 1.5rem;
-  }
-
-  .research-link .arrow {
-    transition: transform 0.2s ease;
-  }
-
-  .research-link:hover .arrow {
-    transform: translateX(4px);
-  }
-
-  .styled-list {
-    margin: 0 0 2rem 0;
-    padding-left: 1.2rem;
-  }
-
-  .styled-list li {
-    margin-bottom: 0.75rem;
-    line-height: 1.7;
-    font-size: 1rem;
-    color: #333;
-  }
-
-  /* --- COURSEWORK CHIPS/TAGS --- */
-  .coursework-section {
-    margin-top: 2rem;
-  }
-
-  .coursework-section h4, .projects h4 {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    opacity: 0.5;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  .tag-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .course-tag {
-    font-size: 0.8rem;
-    background: #fff;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid rgba(0,0,0,0.06);
-    border-radius: 4px;
-    color: #444;
-  }
-
-  /* --- SELECTED PROJECTS CARDS --- */
-  .project-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .project-card {
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 6px;
-    border: 1px solid rgba(0,0,0,0.04);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.01);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .project-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.04);
-  }
-
-  .project-title-link {
-    font-weight: 600;
-    color: #111;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 1rem;
-  }
-
-  .project-title-link .arrow {
-    font-size: 0.8rem;
-    opacity: 0.5;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-
-  .project-card:hover .project-title-link .arrow {
-    transform: translate(2px, -2px);
-    opacity: 1;
-  }
-
-  .project-card p {
-    margin: 0.5rem 0 0;
-    line-height: 1.6;
-    font-size: 0.9rem;
-    color: #555;
-  }
-
-  /* Responsive view adjustments */
-  @media (max-width: 768px) {
-    .entry {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 2rem 0;
-    }
-
-    .nav-header {
-      margin-bottom: 3rem;
-    }
-
-    .section-nav {
-      gap: 1.25rem;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 1.5rem 0 1rem 0;
-    }
-
-    .quote {
-      margin-bottom: 4rem;
-    }
-  }
+  @media (max-width: 480px) { .project-links { grid-template-columns: 1fr; } .work-heading { font-size: .58rem; } }
 </style>
