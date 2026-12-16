@@ -10,9 +10,7 @@ export const engineeringExperience = [
         years: "2024 – 2026",
         gpa: "3.81",
 
-        description: [
-          "Research and coursework focused on machine learning, computer vision, visualization, and interactive systems.",
-        ],
+        description: ["Special topics: visualization and interactive systems"],
         relevant_coursework: [
           "Fundamentals of Matrix Theory",
           "Machine Learning Fundamentals",
@@ -26,17 +24,23 @@ export const engineeringExperience = [
 
         projects: [
           {
-            name: "Campus Dining Geolocation Platform",
+            name: "GopherEats",
             link: "https://github.com/csci5117f25/project-1-devel-s-advocate",
             description:
               "Flask web application using geolocation to recommend dining options on campus.",
           },
 
           {
-            name: "Fitness Tracking Platform",
+            name: "RunTrack",
             link: "https://github.com/csci5117f25/project-2-devel-s-advocate",
             description:
               "Vue.js responsive application for tracking running, biking, and walking activity.",
+          },
+          {
+            name: "Sustainable Computing- user impact study on transparency in AI chatbots",
+            link: "",
+            description:
+              "Conducted a user impact study focusing on how users change their AI usage habits when provided with varying levels of transparency regarding their token usage.",
           },
         ],
       },
@@ -66,13 +70,12 @@ export const engineeringExperience = [
 
     entries: [
       {
-        title: "Research Partner",
+        title: "Researcher - student",
         organization: "Interactive Visualization Lab",
         years: "2025 – Present",
 
         link: "https://ivlab.cs.umn.edu/smukund.html",
         description: [
-          "Researcher in the Interactive Visualization Lab using TouchDesigner, depth estimation, and computer vision (YOLOv8).",
           "Exploring the intersection of dance, embodiment, and data visualization. ",
         ],
       },
@@ -80,10 +83,22 @@ export const engineeringExperience = [
   },
 
   {
-    section: "Industry Experience",
+    section: "Experience",
     id: "industry",
 
     entries: [
+      {
+        title: "Community Development Apprentice",
+        organization: "Pangea World Theater",
+        years: "2026-present",
+
+        description: [
+          "Arts administration and community work for decolonized theater.",
+          "Data analysis and visualization for local arts organizations, such as Lake Street Arts! and the Liberating Spaces conference.", 
+          "Svelte and D3.js web development for arts organizations and community groups.",
+"Automation of data flows and data analysis for common arts organization pain points, such as Salesforce API integrations and Zeffy donation data analysis.",
+        ],
+      },
       {
         title: "Software Engineer",
         organization: "Target",
@@ -135,9 +150,7 @@ export const engineeringExperience = [
         organization: "Giardina and French",
         years: "2021",
         description: [
-          "Worked directly with non-technical stakeholders on design, workflow, and testing processes.",
-
-          "Applied Agile development and quality assurance methodologies within web development workflows.",
+          "Designed website for a local law firm using HTML, CSS, and JavaScript.",
         ],
       },
     ],
