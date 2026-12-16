@@ -7,29 +7,29 @@
   const projects = [
     {
       number: "01",
-      title: "Movement, made visible",
-      category: "Computer vision · 3D reconstruction",
+      title: "Tangible Data",
+      category: "Lichen: Slow, Flexible, Everywhere",
       description:
-        "Tools for capturing, reconstructing, and understanding human movement across space.",
-      media: "movement-demo.mp4",
+        "",
+      media: "lichen.mp4",
       type: "video",
     },
     {
       number: "02",
-      title: "Bodies of data",
-      category: "Interactive systems · Visualization",
+      title: "Tangible Data",
+      category: "Refuse to Blink",
       description:
-        "Experiments that turn data into something embodied, spatial, and felt.",
-      media: "data-physicalization.jpg",
-      type: "image",
+        "",
+      media: "eyetracking_refusetoblink.mov",
+      type: "video",
     },
     {
       number: "03",
-      title: "Seeing systems differently",
-      category: "Machine learning · Creative tools",
+      title: "Computation from a Tamil Perspective",
+      category: "Tamil Futurism in VR",
       description:
-        "A collection of prototypes exploring how intelligent systems can support creative practice.",
-      media: "creative-tools.mp4",
+        "",
+      media: "vrbharathanatyam.mp4",
       type: "video",
     },
   ];
@@ -62,10 +62,7 @@
 <section class="portfolio">
   <div class="intro reveal" use:reveal>
     <h1>Making technology<br />feel <em>human.</em></h1>
-  </div>
 
-  <div class="work-heading reveal" use:reveal>
-    <span>Selected work</span>
   </div>
 
   <div class="project-grid">
@@ -112,22 +109,13 @@
     {/each}
   </div>
 
-  <div class="note reveal" use:reveal>
-    <span class="note-mark">✳</span>
-    <p>
-      I am interested in the overlap between movement and interactive
-      visualization, including physical gesture and dance as a way to encounter
-      and experience complex data.
-    </p>
-  </div>
-
   <header class="nav-header">
     <div class="section-label">Background</div>
     <nav class="section-nav">
       <a href="#education" class:active={activeSection === "education"}>
         Education
       </a>
-      <a href="#research" class:active={activeSection === "research"}>Lab</a>
+      <a href="#research" class:active={activeSection === "research"}>Research</a>
       <a href="#industry" class:active={activeSection === "industry"}>
         Industry
       </a>
