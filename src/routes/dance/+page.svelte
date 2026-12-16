@@ -7,11 +7,6 @@
 	<title>Artistic Practice | Sudarsna Mukund</title>
 </svelte:head>
 
-<header class="page-header" use:reveal>
-	<p class="eyebrow">Portfolio</p>
-	<h1>Artistic CV</h1>
-</header>
-
 <section class="gallery">
 	{#each artisticWorks as work, i}
 		<a
