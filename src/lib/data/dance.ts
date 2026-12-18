@@ -16,6 +16,32 @@ export const images = Object.entries(imageModules).reduce(
 
 export const artisticWorks = [
   {
+    title: "Medusa - contortion trio",
+    category: "Circus",
+    organization: "Stomping Ground",
+    year: "2026",
+    location: "Minneapolis, MN",
+    description: "",
+    image: images.range, // Changed from hardcoded string
+    link: "https://youtu.be/IeCBgMXSiFk",
+    youtubeId: "IeCBgMXSiFk",
+    featured: true,
+    size: "small",
+  },
+  {
+    title: "Flying Pole",
+    category: "Circus",
+    organization: "Alchemy",
+    year: "2026",
+    location: "Minneapolis, MN",
+    description: "",
+    image: images.range, // Changed from hardcoded string
+    link: "https://youtube.com/shorts/Er6X2VFzR4g?feature=share",
+    youtubeId: "Er6X2VFzR4g",
+    featured: true,
+    size: "small",
+  },
+  {
     title: "for i am in range",
     category: "Performance / Choreography",
     organization: "Mixed Blood Theater",
@@ -37,8 +63,9 @@ export const artisticWorks = [
     description: "An exploration of feminine rage",
     image: images.aathiram, // Changed from hardcoded string
     link: "https://www.youtube.com/watch?v=YTdPrk7j_fw",
+    youtubeId: "YTdPrk7j_fw",
     featured: true,
-    size: "small",
+    size: "large",
   },
   {
     title: "Rhinoceros",
@@ -99,7 +126,6 @@ export const artisticWorks = [
       "Performed in outreach events and festivals including Soorya Dance Festival in Kerala, India. Taught Bharatanatyam to K–7 students.",
     image: images.ragamala, // Changed from hardcoded string
     link: "https://youtu.be/Swowxx4W4_w",
-    featured: true,
     size: "small",
   },
   {

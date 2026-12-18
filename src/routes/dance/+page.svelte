@@ -13,15 +13,22 @@
 
 <section class="gallery">
 	{#each artisticWorks as work, i}
-		<a
+		<article
 			class="card {work.size}"
-			href={work.link}
-			target="_blank"
-			rel="noopener noreferrer"
 			use:reveal={{ delay: (i % 3) * 60 }}
 		>
 			<div class="image-frame">
-				<img src={work.image} alt={work.title} loading="lazy" />
+				{#if work.youtubeId}
+					<iframe
+						src={`https://www.youtube-nocookie.com/embed/${work.youtubeId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${work.youtubeId}`}
+						title={`Video: ${work.title}`}
+						allow="autoplay; encrypted-media; picture-in-picture"
+						allowfullscreen
+						loading="lazy"
+					></iframe>
+				{:else if work.image}
+					<img src={work.image} alt={work.title} loading="lazy" />
+				{/if}
 			</div>
 
 			<div class="meta">
@@ -32,7 +39,7 @@
 					<span>{work.year}</span>
 				</div>
 			</div>
-		</a>
+		</article>
 	{/each}
 </section>
 
@@ -69,8 +76,6 @@
 	}
 
 	.card {
-		text-decoration: none;
-		color: inherit;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -118,6 +123,13 @@
 		height: auto;
 		display: block;
 		object-fit: contain;
+	}
+
+	.image-frame iframe {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border: 0;
+		display: block;
 	}
 
 	.meta {

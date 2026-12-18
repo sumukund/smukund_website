@@ -68,8 +68,9 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: 2rem 3rem;
-		background: rgba(246, 243, 238, 0.9);
+		gap: 2rem;
+		padding: 1.3rem clamp(1.25rem, 4vw, 3.5rem);
+		background: rgba(246, 243, 238, 0.94);
 		backdrop-filter: blur(10px);
 		border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 	}
@@ -80,13 +81,14 @@
 		padding: 0;
 		cursor: pointer;
 		font-family: 'Texturina', serif;
-		font-size: 1.4rem;
+		font-size: 1.3rem;
+		white-space: nowrap;
 		color: inherit;
 	}
 
 	nav {
 		display: flex;
-		gap: 2rem;
+		gap: clamp(1rem, 2.1vw, 2rem);
 	}
 
 	nav button {
@@ -95,12 +97,13 @@
 		padding: 0;
 		cursor: pointer;
 		font: inherit;
-		font-size: 0.8rem;
+		font-size: 0.68rem;
 		letter-spacing: 0.08rem;
 		text-transform: uppercase;
 		opacity: 0.5;
 		transition: opacity 0.2s ease;
 		position: relative;
+		white-space: nowrap;
 	}
 
 	nav button::after {
@@ -133,14 +136,22 @@
 
 	@media (max-width: 768px) {
 		header {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 1.5rem;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: .85rem 1rem;
+			padding: 1rem 1.25rem .85rem;
 		}
 
 		nav {
-			flex-wrap: wrap;
-			gap: 1rem;
+			width: 100%;
+			gap: 1.35rem;
+			overflow-x: auto;
+			padding: .15rem 0 .4rem;
+			scrollbar-width: none;
+		}
+
+		nav::-webkit-scrollbar {
+			display: none;
 		}
 
 		main {
@@ -150,5 +161,11 @@
 		main.home {
 			padding: 0;
 		}
+	}
+
+	@media (max-width: 480px) {
+		.name { font-size: 1.15rem; }
+		nav { gap: 1.15rem; }
+		nav button { font-size: .61rem; }
 	}
 </style>

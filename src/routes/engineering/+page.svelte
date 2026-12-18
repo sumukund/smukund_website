@@ -73,11 +73,6 @@ const videoPaths = Object.entries(videoModules).reduce(
 </svelte:head>
 
 <section class="portfolio">
-  <div class="intro reveal" use:reveal>
-    <h1>Making technology<br />feel <em>human.</em></h1>
-
-  </div>
-
   <div class="project-grid">
     {#each projects as project, i}
       <article class:wide={i === 0} class="project reveal" use:reveal>
