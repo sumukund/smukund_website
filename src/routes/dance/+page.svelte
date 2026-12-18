@@ -4,12 +4,11 @@
 </script>
 
 <svelte:head>
-	<title>Artistic Practice | Sudarsna Mukund</title>
+	<title>Performing Art | Sudarsna Mukund</title>
 </svelte:head>
 
 <header class="page-header" use:reveal>
-	<p class="eyebrow">Portfolio</p>
-	<h1>Artistic CV</h1>
+	<h1>Portfolio</h1>
 </header>
 
 <section class="gallery">
