@@ -84,18 +84,6 @@
               alt={project.title}
             />
           {/if}
-          <div class="media-placeholder">
-            <span class="placeholder-icon">
-              {project.type === "video" ? "▶" : "＋"}
-            </span>
-            <span>
-              {project.type === "video" ? "VIDEO STUDY" : "IMAGE / PROCESS"}
-            </span>
-            <small>
-              Drop <code>{project.media}</code> into
-              <code>src/lib/assets/engineering/</code>
-            </small>
-          </div>
           <span class="media-index">{project.number} / 03</span>
         </div>
         <div class="project-info">
