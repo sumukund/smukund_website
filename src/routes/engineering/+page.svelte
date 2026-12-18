@@ -2,6 +2,21 @@
   import { engineeringExperience } from "$lib/data/engineering";
   import { reveal } from "$lib/actions/reveal";
   import { onMount } from "svelte";
+  const videoModules = import.meta.glob(
+  "$lib/assets/engineering/*.{mp4,mov,webm}",
+  { eager: true }
+);
+const videoPaths = Object.entries(videoModules).reduce(
+  (acc, [path, module]) => {
+    const fileName = path.split("/").pop()?.split(".")[0];
+    if (fileName) {
+      acc[fileName] = (module as { default: string }).default;
+    }
+    return acc;
+  },
+  {} as Record<string, string>
+);
+
   const projects = [
     {
       number: "01",
@@ -9,7 +24,7 @@
       category: "Lichen: Slow, Flexible, Everywhere",
       description:
         "",
-      media: "$lib/assets/engineering/lichen.mp4",
+      media: videoPaths.lichen,
       type: "video",
     },
     {
@@ -18,7 +33,7 @@
       category: "Refuse to Blink",
       description:
         "",
-      media: "$lib/assets/engineering/eyetracking_refusetoblink.mov",
+      media: videoPaths.eyetracking_refusetoblink,
       type: "video",
     },
     {
@@ -27,7 +42,7 @@
       category: "Tamil Futurism in VR",
       description:
         "",
-      media: "$lib/assets/engineering/vrbharathanatyam.mp4",
+      media: videoPaths.vrbharathanatyam,
       type: "video",
     },
   ];
@@ -69,7 +84,7 @@
         <div class="media-frame" class:video-frame={project.type === "video"}>
           {#if project.type === "video"}
             <video
-              src={`/src/lib/assets/engineering/${project.media}`}
+              src={`${project.media}`}
               muted
               loop
               autoplay
@@ -78,7 +93,7 @@
             ></video>
           {:else}
             <img
-              src={`/src/lib/assets/engineering/${project.media}`}
+              src={`${project.media}`}
               alt={project.title}
             />
           {/if}
@@ -159,9 +174,7 @@
     max-width: 1440px;
     margin: 0 auto;
   }
-  .eyebrow,
   .category,
-  .work-heading,
   .section-label,
   .section-title,
   .media-index {
@@ -169,20 +182,7 @@
     text-transform: uppercase;
     letter-spacing: 0.13em;
   }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin: 2rem 0 2.5rem;
-    color: #63665b;
-  }
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #b6c34b;
-    box-shadow: 0 0 0 4px #b6c34b25;
-  }
+
   .intro {
     display: grid;
     grid-template-columns: 1.35fr 0.65fr;
@@ -201,20 +201,6 @@
   h1 em {
     color: #888f51;
     font-weight: 300;
-  }
-  .intro > p {
-    max-width: 390px;
-    font-size: 0.94rem;
-    line-height: 1.9;
-    color: #4d4b45;
-    margin: 0 0 0.5rem;
-  }
-  .work-heading {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #17171430;
-    padding: 1rem 0 1.5rem;
-    color: #69675f;
   }
   .project-grid {
     display: grid;
@@ -269,16 +255,6 @@
     border-radius: 50%;
     font-size: 0.85rem;
   }
-  .media-placeholder small {
-    margin-top: 0.4rem;
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 0.7rem;
-    opacity: 0.75;
-  }
-  .media-placeholder code {
-    font: inherit;
-  }
   .media-frame:has(img[src]),
   .media-frame:has(video[src]) {
     background: #dfded5;
@@ -320,42 +296,6 @@
     line-height: 1.7;
     font-size: 0.82rem;
     margin: 0.5rem 0 0;
-  }
-  .project-arrow {
-    font-size: 1.3rem;
-    padding-top: 0.3rem;
-  }
-  .note {
-    margin: 7rem 0;
-    padding: 2.5rem 0;
-    border-top: 1px solid #17171430;
-    border-bottom: 1px solid #17171430;
-    display: grid;
-    grid-template-columns: 48px 1fr auto;
-    gap: 1.3rem;
-    align-items: center;
-  }
-  .note-mark {
-    font-size: 1.6rem;
-    color: #888f51;
-  }
-  .note p {
-    font-family: "Texturina", serif;
-    font-size: clamp(1.2rem, 2.1vw, 1.9rem);
-    max-width: 700px;
-    line-height: 1.35;
-    margin: 0;
-  }
-  .note a {
-    color: #66645c;
-    font-size: 0.7rem;
-    line-height: 1.8;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .note a span {
-    display: block;
-    color: #111;
   }
   .nav-header {
     display: flex;
@@ -485,13 +425,6 @@
     .wide .media-frame,
     .media-frame {
       aspect-ratio: 4 / 3;
-    }
-    .note {
-      grid-template-columns: 30px 1fr;
-      margin: 4rem 0;
-    }
-    .note a {
-      grid-column: 2;
     }
     .entry {
       grid-template-columns: 1fr;
