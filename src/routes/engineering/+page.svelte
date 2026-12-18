@@ -2,8 +2,6 @@
   import { engineeringExperience } from "$lib/data/engineering";
   import { reveal } from "$lib/actions/reveal";
   import { onMount } from "svelte";
-
-  // Add files to src/lib/assets/engineering and update these paths as work is ready to show.
   const projects = [
     {
       number: "01",
@@ -11,7 +9,7 @@
       category: "Lichen: Slow, Flexible, Everywhere",
       description:
         "",
-      media: "lichen.mp4",
+      media: "$lib/assets/engineering/lichen.mp4",
       type: "video",
     },
     {
@@ -20,7 +18,7 @@
       category: "Refuse to Blink",
       description:
         "",
-      media: "eyetracking_refusetoblink.mov",
+      media: "$lib/assets/engineering/eyetracking_refusetoblink.mov",
       type: "video",
     },
     {
@@ -29,7 +27,7 @@
       category: "Tamil Futurism in VR",
       description:
         "",
-      media: "vrbharathanatyam.mp4",
+      media: "$lib/assets/engineering/vrbharathanatyam.mp4",
       type: "video",
     },
   ];
